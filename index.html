@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Marketing OS — نظام التسويق الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f0e8;
+    --gold: #d4a853;
+    --gold-light: #f0c96a;
+    --accent: #e8442a;
+    --muted: #8a8070;
+    --card: #ffffff;
+    --border: rgba(212,168,83,0.25);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–ink);
+color: var(–paper);
+font-family: ‘Tajawal’, sans-serif;
+overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 0;
+opacity: 0.4;
+}
+
+/* ── GRID LINES ── */
+body::after {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(212,168,83,0.04) 1px, transparent 1px),
+linear-gradient(90deg, rgba(212,168,83,0.04) 1px, transparent 1px);
+background-size: 80px 80px;
+pointer-events: none;
+z-index: 0;
+}
+
+section, nav, footer { position: relative; z-index: 1; }
+
+/* ── NAV ── */
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 28px 60px;
+border-bottom: 1px solid var(–border);
+backdrop-filter: blur(8px);
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(10,10,15,0.85);
+}
+
+.logo {
+font-family: ‘Space Mono’, monospace;
+font-size: 14px;
+letter-spacing: 3px;
+color: var(–gold);
+text-transform: uppercase;
+}
+
+.nav-badge {
+background: var(–accent);
+color: white;
+font-size: 11px;
+font-weight: 700;
+padding: 6px 16px;
+border-radius: 2px;
+letter-spacing: 2px;
+text-transform: uppercase;
+animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.7; }
+}
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 80px 60px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-glow {
+position: absolute;
+width: 700px;
+height: 700px;
+background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+}
+
+.hero-tag {
+font-family: ‘Space Mono’, monospace;
+font-size: 11px;
+color: var(–gold);
+letter-spacing: 4px;
+text-transform: uppercase;
+margin-bottom: 32px;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero h1 {
+font-size: clamp(52px, 9vw, 120px);
+font-weight: 900;
+line-height: 0.95;
+letter-spacing: -2px;
+margin-bottom: 40px;
+opacity: 0;
+animation: fadeUp 0.8s 0.4s forwards;
+}
+
+.hero h1 em {
+font-style: normal;
+color: var(–gold);
+display: block;
+}
+
+.hero-sub {
+font-size: 20px;
+font-weight: 300;
+color: rgba(245,240,232,0.6);
+max-width: 560px;
+line-height: 1.8;
+margin-bottom: 56px;
+opacity: 0;
+animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-actions {
+display: flex;
+gap: 20px;
+align-items: center;
+opacity: 0;
+animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+background: var(–gold);
+color: var(–ink);
+padding: 18px 44px;
+font-family: ‘Tajawal’, sans-serif;
+font-size: 16px;
+font-weight: 700;
+border: none;
+cursor: pointer;
+border-radius: 2px;
+transition: all 0.3s;
+text-decoration: none;
+display: inline-block;
+}
+
+.btn-primary:hover {
+background: var(–gold-light);
+transform: translateY(-2px);
+box-shadow: 0 16px 40px rgba(212,168,83,0.3);
+}
+
+.btn-ghost {
+color: var(–paper);
+font-size: 15px;
+font-weight: 500;
+cursor: pointer;
+padding: 18px 0;
+text-decoration: none;
+border-bottom: 1px solid rgba(245,240,232,0.3);
+transition: border-color 0.3s;
+}
+
+.btn-ghost:hover { border-color: var(–gold); color: var(–gold); }
+
+.hero-stat {
+position: absolute;
+bottom: 60px;
+left: 60px;
+display: flex;
+gap: 60px;
+opacity: 0;
+animation: fadeUp 0.8s 1s forwards;
+}
+
+.stat-item { }
+.stat-num {
+font-size: 36px;
+font-weight: 900;
+color: var(–gold);
+font-family: ‘Space Mono’, monospace;
+}
+.stat-label {
+font-size: 12px;
+color: var(–muted);
+letter-spacing: 2px;
+text-transform: uppercase;
+margin-top: 4px;
+}
+
+/* ── PROBLEM SECTION ── */
+.problem {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+}
+
+.section-tag {
+font-family: ‘Space Mono’, monospace;
+font-size: 10px;
+color: var(–accent);
+letter-spacing: 4px;
+text-transform: uppercase;
+margin-bottom: 20px;
+}
+
+.section-title {
+font-size: clamp(32px, 4vw, 56px);
+font-weight: 800;
+line-height: 1.1;
+margin-bottom: 80px;
+}
+
+.problems-grid {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 2px;
+}
+
+.problem-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(–border);
+padding: 40px 28px;
+transition: all 0.4s;
+cursor: default;
+position: relative;
+overflow: hidden;
+}
+
+.problem-card::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, rgba(212,168,83,0.08) 0%, transparent 60%);
+opacity: 0;
+transition: opacity 0.4s;
+}
+
+.problem-card:hover { transform: translateY(-4px); border-color: var(–gold); }
+.problem-card:hover::before { opacity: 1; }
+
+.problem-num {
+font-family: ‘Space Mono’, monospace;
+font-size: 48px;
+font-weight: 700;
+color: var(–border);
+margin-bottom: 20px;
+line-height: 1;
+}
+
+.problem-card:hover .problem-num { color: var(–gold); }
+
+.problem-title {
+font-size: 18px;
+font-weight: 700;
+margin-bottom: 10px;
+}
+
+.problem-desc {
+font-size: 14px;
+color: var(–muted);
+line-height: 1.7;
+}
+
+.problem-solved {
+display: inline-block;
+margin-top: 16px;
+font-size: 11px;
+font-family: ‘Space Mono’, monospace;
+padding: 4px 12px;
+background: rgba(232,68,42,0.15);
+color: var(–accent);
+border-radius: 2px;
+letter-spacing: 1px;
+}
+
+.problem-solved.yes {
+background: rgba(212,168,83,0.15);
+color: var(–gold);
+}
+
+/* ── HOW IT WORKS ── */
+.how {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 80px;
+align-items: start;
+}
+
+.how-left { position: sticky; top: 120px; }
+
+.how-steps { display: flex; flex-direction: column; gap: 0; }
+
+.step {
+display: flex;
+gap: 24px;
+padding: 32px 0;
+border-bottom: 1px solid var(–border);
+transition: all 0.3s;
+}
+
+.step:hover { padding-right: 16px; }
+
+.step-icon {
+width: 52px;
+height: 52px;
+border: 1px solid var(–gold);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: ‘Space Mono’, monospace;
+font-size: 16px;
+color: var(–gold);
+flex-shrink: 0;
+border-radius: 2px;
+}
+
+.step-content h3 {
+font-size: 18px;
+font-weight: 700;
+margin-bottom: 8px;
+}
+
+.step-content p {
+font-size: 14px;
+color: var(–muted);
+line-height: 1.7;
+}
+
+/* ── OUTPUT DEMO ── */
+.demo {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+background: rgba(255,255,255,0.01);
+}
+
+.demo-container {
+max-width: 900px;
+margin: 0 auto;
+}
+
+.terminal {
+background: #0d0d12;
+border: 1px solid var(–border);
+border-radius: 4px;
+overflow: hidden;
+margin-top: 60px;
+}
+
+.terminal-header {
+background: rgba(212,168,83,0.08);
+padding: 14px 20px;
+display: flex;
+align-items: center;
+gap: 8px;
+border-bottom: 1px solid var(–border);
+}
+
+.t-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+}
+.t-dot:nth-child(1) { background: #ff5f57; }
+.t-dot:nth-child(2) { background: #febc2e; }
+.t-dot:nth-child(3) { background: #28c840; }
+
+.t-title {
+font-family: ‘Space Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+margin-right: auto;
+}
+
+.terminal-body { padding: 32px; }
+
+.t-line {
+font-family: ‘Space Mono’, monospace;
+font-size: 13px;
+line-height: 2;
+display: flex;
+gap: 12px;
+}
+
+.t-prompt { color: var(–gold); }
+.t-text { color: var(–paper); }
+.t-output { color: #6be6a0; margin-right: 20px; }
+.t-dim { color: var(–muted); }
+.t-highlight { color: var(–gold-light); font-weight: 700; }
+
+.t-divider {
+border: none;
+border-top: 1px solid var(–border);
+margin: 20px 0;
+}
+
+/* ── OUTPUT CARDS ── */
+.outputs-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+margin-top: 60px;
+}
+
+.output-card {
+background: rgba(255,255,255,0.03);
+border: 1px solid var(–border);
+padding: 40px 32px;
+transition: all 0.4s;
+}
+
+.output-card:hover {
+border-color: var(–gold);
+background: rgba(212,168,83,0.05);
+transform: translateY(-2px);
+}
+
+.output-icon {
+font-size: 32px;
+margin-bottom: 20px;
+}
+
+.output-title {
+font-size: 20px;
+font-weight: 800;
+margin-bottom: 12px;
+}
+
+.output-desc {
+font-size: 14px;
+color: var(–muted);
+line-height: 1.7;
+}
+
+/* ── COMPARISON ── */
+.compare {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+}
+
+.compare-table {
+margin-top: 60px;
+border: 1px solid var(–border);
+overflow: hidden;
+border-radius: 4px;
+}
+
+.compare-row {
+display: grid;
+grid-template-columns: 2fr 1fr 1fr;
+border-bottom: 1px solid var(–border);
+}
+
+.compare-row:last-child { border-bottom: none; }
+
+.compare-header {
+background: rgba(212,168,83,0.06);
+}
+
+.compare-cell {
+padding: 20px 28px;
+font-size: 15px;
+display: flex;
+align-items: center;
+border-left: 1px solid var(–border);
+}
+
+.compare-cell:first-child { border-left: none; }
+
+.compare-cell.label {
+font-weight: 600;
+color: var(–paper);
+}
+
+.compare-cell.old {
+color: var(–muted);
+font-size: 13px;
+}
+
+.compare-cell.new {
+color: var(–gold);
+font-weight: 700;
+}
+
+.col-head {
+font-family: ‘Space Mono’, monospace;
+font-size: 11px;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.col-head.new-col { color: var(–gold); }
+.col-head.old-col { color: var(–muted); }
+
+/* ── REVENUE ── */
+.revenue {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+text-align: center;
+}
+
+.revenue-calc {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 40px;
+margin: 80px 0;
+flex-wrap: wrap;
+}
+
+.rev-item {
+text-align: center;
+}
+
+.rev-num {
+font-family: ‘Space Mono’, monospace;
+font-size: clamp(28px, 4vw, 52px);
+font-weight: 700;
+color: var(–gold);
+}
+
+.rev-label {
+font-size: 13px;
+color: var(–muted);
+margin-top: 8px;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.rev-op {
+font-size: 40px;
+color: var(–muted);
+font-weight: 300;
+}
+
+.rev-result {
+background: var(–gold);
+color: var(–ink);
+padding: 32px 60px;
+border-radius: 4px;
+margin: 0 auto 60px;
+display: inline-block;
+}
+
+.rev-result .rev-num { color: var(–ink); }
+.rev-result .rev-label { color: rgba(10,10,15,0.6); }
+
+/* ── CTA ── */
+.cta {
+padding: 120px 60px;
+border-top: 1px solid var(–border);
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.cta::before {
+content: ‘’;
+position: absolute;
+width: 800px;
+height: 800px;
+background: radial-gradient(circle, rgba(212,168,83,0.08) 0%, transparent 70%);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+pointer-events: none;
+}
+
+.cta h2 {
+font-size: clamp(40px, 6vw, 80px);
+font-weight: 900;
+line-height: 1.1;
+margin-bottom: 28px;
+}
+
+.cta h2 span { color: var(–gold); }
+
+.cta p {
+font-size: 18px;
+color: var(–muted);
+margin-bottom: 48px;
+max-width: 500px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* ── FOOTER ── */
+footer {
+border-top: 1px solid var(–border);
+padding: 40px 60px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.footer-copy {
+font-family: ‘Space Mono’, monospace;
+font-size: 11px;
+color: var(–muted);
+letter-spacing: 2px;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── TICKER ── */
+.ticker {
+background: var(–gold);
+color: var(–ink);
+padding: 12px 0;
+overflow: hidden;
+white-space: nowrap;
+}
+
+.ticker-inner {
+display: inline-block;
+animation: ticker 20s linear infinite;
+font-family: ‘Space Mono’, monospace;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 3px;
+}
+
+@keyframes ticker {
+from { transform: translateX(0); }
+to { transform: translateX(-50%); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+nav, .hero, .problem, .how, .demo, .compare, .revenue, .cta, footer {
+padding-left: 24px;
+padding-right: 24px;
+}
+.problems-grid { grid-template-columns: 1fr 1fr; }
+.how { grid-template-columns: 1fr; }
+.how-left { position: static; }
+.outputs-grid { grid-template-columns: 1fr; }
+.compare-row { grid-template-columns: 1fr 1fr; }
+.compare-row .compare-cell:first-child { display: none; }
+.hero-stat { position: static; margin-top: 60px; }
+.hero { padding-top: 60px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="ticker-inner">
+    AI MARKETING OS &nbsp;•&nbsp; نظام التسويق الذكي &nbsp;•&nbsp; 30 SECONDS TO LAUNCH &nbsp;•&nbsp; إطلاق في 30 ثانية &nbsp;•&nbsp; 1M+ SAR MONTHLY &nbsp;•&nbsp; SNAPCHAT • TIKTOK • INSTAGRAM • GOOGLE &nbsp;•&nbsp; AI MARKETING OS &nbsp;•&nbsp; نظام التسويق الذكي &nbsp;•&nbsp; 30 SECONDS TO LAUNCH &nbsp;•&nbsp; إطلاق في 30 ثانية &nbsp;•&nbsp; 1M+ SAR MONTHLY &nbsp;•&nbsp; SNAPCHAT • TIKTOK • INSTAGRAM • GOOGLE &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- NAV -->
+
+<nav>
+  <div class="logo">AI.OS</div>
+  <div class="nav-badge">قيد الإطلاق</div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-tag">🧠 The Future of Small Business Marketing</div>
+  <h1>
+    نظام التسويق
+    <em>الذكي.</em>
+  </h1>
+  <p class="hero-sub">
+    ليس مجرد أداة إعلانات — بل مدير تسويق اصطناعي كامل لشركتك.
+    من الفكرة إلى الإعلان في أقل من 30 ثانية.
+  </p>
+  <div class="hero-actions">
+    <a href="#demo" class="btn-primary">جرّب المنصة</a>
+    <a href="#how" class="btn-ghost">كيف تعمل ←</a>
+  </div>
+
+  <div class="hero-stat">
+    <div class="stat-item">
+      <div class="stat-num">+1M</div>
+      <div class="stat-label">شركة صغيرة في السعودية</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">30s</div>
+      <div class="stat-label">إطلاق حملة كاملة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">4</div>
+      <div class="stat-label">منصات بضغطة واحدة</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+
+<section class="problem">
+  <div class="section-tag">// المشكلة</div>
+  <h2 class="section-title reveal">
+    الشركات الصغيرة تعاني<br>من 5 مشاكل تسويقية
+  </h2>
+  <div class="problems-grid">
+    <div class="problem-card reveal">
+      <div class="problem-num">01</div>
+      <h3 class="problem-title">فكرة الإعلان</h3>
+      <p class="problem-desc">لا يعرفون ماذا يقولون أو كيف يبدأون حملتهم</p>
+      <span class="problem-solved">❌ بدون AI</span>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">02</div>
+      <h3 class="problem-title">كتابة النص</h3>
+      <p class="problem-desc">Copywriting احترافي يحتاج خبرة ووقت وتكلفة عالية</p>
+      <span class="problem-solved">❌ بدون AI</span>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">03</div>
+      <h3 class="problem-title">تصميم الإعلان</h3>
+      <p class="problem-desc">صور وفيديو احترافي يكلف آلاف الريالات شهرياً</p>
+      <span class="problem-solved">❌ بدون AI</span>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">04</div>
+      <h3 class="problem-title">إطلاق الحملة</h3>
+      <p class="problem-desc">إعدادات معقدة على كل منصة بشكل منفصل</p>
+      <span class="problem-solved yes">✓ يحله OptimizeApp</span>
+    </div>
+    <div class="problem-card reveal">
+      <div class="problem-num">05</div>
+      <h3 class="problem-title">تحليل النتائج</h3>
+      <p class="problem-desc">بيانات معقدة لا يفهمها غير المتخصصين</p>
+      <span class="problem-solved">❌ بدون AI</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how" id="how">
+  <div class="how-left reveal">
+    <div class="section-tag">// كيف تعمل</div>
+    <h2 class="section-title">
+      4 أسئلة.<br>حملة كاملة.
+    </h2>
+    <p style="color: var(--muted); line-height: 1.8; font-size: 16px; margin-top: 24px;">
+      المنصة تأخذ معلومات نشاطك التجاري وتبني لك حملة تسويقية متكاملة من الصفر — بشكل تلقائي وذكي.
+    </p>
+    <div style="margin-top: 40px; padding: 28px; border: 1px solid var(--border); border-radius: 4px; background: rgba(212,168,83,0.05);">
+      <div style="font-size: 13px; color: var(--muted); margin-bottom: 16px; font-family: 'Space Mono', monospace;">مثال حقيقي</div>
+      <div style="font-size: 16px; line-height: 2; color: var(--paper);">
+        🏪 مطعم برجر<br>
+        📍 الرياض<br>
+        💰 3000 ريال<br>
+        🎯 زيادة الطلبات
+      </div>
+    </div>
+  </div>
+
+  <div class="how-steps">
+    <div class="step reveal">
+      <div class="step-icon">01</div>
+      <div class="step-content">
+        <h3>أدخل معلوماتك</h3>
+        <p>نوع النشاط، المدينة، الميزانية، الهدف — فقط 4 أسئلة بسيطة</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">02</div>
+      <div class="step-content">
+        <h3>AI يولد فكرة الحملة</h3>
+        <p>عروض مخصصة لنشاطك وسوقك وجمهورك المستهدف تلقائياً</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">03</div>
+      <div class="step-content">
+        <h3>يكتب النصوص ويصمم</h3>
+        <p>نص إعلاني احترافي + صورة + فيديو + banner جاهز للنشر</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">04</div>
+      <div class="step-content">
+        <h3>يطلق على 4 منصات</h3>
+        <p>Snapchat, TikTok, Instagram, Google — بضغطة واحدة</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-icon">05</div>
+      <div class="step-content">
+        <h3>يحلل ويحسّن تلقائياً</h3>
+        <p>"إعلان رقم 2 أفضل — ارفع الميزانية — غيّر الصورة" بقرارات واضحة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO TERMINAL -->
+
+<section class="demo" id="demo">
+  <div class="demo-container">
+    <div class="section-tag">// تجربة المنصة</div>
+    <h2 class="section-title reveal">شاهد المنصة تعمل</h2>
+
+```
+<div class="terminal reveal">
+  <div class="terminal-header">
+    <div class="t-dot"></div>
+    <div class="t-dot"></div>
+    <div class="t-dot"></div>
+    <div class="t-title">AI Marketing OS — محرك التسويق الذكي</div>
+  </div>
+  <div class="terminal-body">
+    <div class="t-line"><span class="t-prompt">›</span><span class="t-text">نوع نشاطك؟ <span class="t-highlight">محل عبايات</span></span></div>
+    <div class="t-line"><span class="t-prompt">›</span><span class="t-text">المدينة؟ <span class="t-highlight">الرياض</span></span></div>
+    <div class="t-line"><span class="t-prompt">›</span><span class="t-text">الميزانية؟ <span class="t-highlight">3000 ريال</span></span></div>
+    <div class="t-line"><span class="t-prompt">›</span><span class="t-text">الهدف؟ <span class="t-highlight">زيادة المبيعات</span></span></div>
+    <hr class="t-divider">
+    <div class="t-line"><span class="t-output">✓</span><span class="t-text">جاري بناء حملتك التسويقية...</span></div>
+    <div class="t-line"><span class="t-dim">&nbsp;&nbsp;&nbsp;</span><span class="t-dim">تحليل السوق المستهدف...</span></div>
+    <div class="t-line"><span class="t-dim">&nbsp;&nbsp;&nbsp;</span><span class="t-dim">توليد فكرة الحملة...</span></div>
+    <div class="t-line"><span class="t-dim">&nbsp;&nbsp;&nbsp;</span><span class="t-dim">كتابة النصوص الإعلانية...</span></div>
+    <div class="t-line"><span class="t-dim">&nbsp;&nbsp;&nbsp;</span><span class="t-dim">تصميم الإعلانات...</span></div>
+    <hr class="t-divider">
+    <div class="t-line"><span class="t-output">✓</span><span class="t-text">الحملة جاهزة خلال <span class="t-highlight">28 ثانية</span></span></div>
+    <hr class="t-divider">
+    <div class="t-line"><span class="t-prompt">📢</span><span class="t-text">الفكرة: <span class="t-highlight">عباية العيد الجديدة — وصلت المجموعة!</span></span></div>
+    <div class="t-line"><span class="t-prompt">✍️</span><span class="t-text">نص سناب: <span class="t-highlight">"✨ جديد! تشكيلة عبايات العيد وصلت الرياض — اطلبي الآن 🛍️"</span></span></div>
+    <div class="t-line"><span class="t-prompt">👥</span><span class="t-text">الجمهور: <span class="t-highlight">الرياض | نساء 18-45 | مهتمات بالموضة</span></span></div>
+    <div class="t-line"><span class="t-prompt">🚀</span><span class="t-text">تم الإطلاق على: <span class="t-highlight">Snapchat + TikTok + Instagram</span></span></div>
+  </div>
+</div>
+
+<div class="outputs-grid">
+  <div class="output-card reveal">
+    <div class="output-icon">🧠</div>
+    <h3 class="output-title">فكرة الحملة</h3>
+    <p class="output-desc">AI يحلل سوقك ويبتكر عروضاً مخصصة تناسب جمهورك ووقتك</p>
+  </div>
+  <div class="output-card reveal">
+    <div class="output-icon">✍️</div>
+    <h3 class="output-title">نصوص احترافية</h3>
+    <p class="output-desc">Copywriting مُحسَّن لكل منصة بلهجة عربية محلية مؤثرة</p>
+  </div>
+  <div class="output-card reveal">
+    <div class="output-icon">🎨</div>
+    <h3 class="output-title">تصميم ذكي</h3>
+    <p class="output-desc">صور وفيديو وbanner مولّدة بالذكاء الاصطناعي جاهزة للنشر</p>
+  </div>
+  <div class="output-card reveal">
+    <div class="output-icon">🎯</div>
+    <h3 class="output-title">استهداف دقيق</h3>
+    <p class="output-desc">جمهور محدد بالعمر والاهتمامات والموقع لأعلى عائد استثمار</p>
+  </div>
+  <div class="output-card reveal">
+    <div class="output-icon">🚀</div>
+    <h3 class="output-title">إطلاق موحّد</h3>
+    <p class="output-desc">4 منصات بضغطة واحدة — Snapchat TikTok Instagram Google</p>
+  </div>
+  <div class="output-card reveal">
+    <div class="output-icon">📊</div>
+    <h3 class="output-title">تحليل AI</h3>
+    <p class="output-desc">قرارات واضحة: "ارفع الميزانية هنا، وقف هذا الإعلان، جرب هذا الجمهور"</p>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- COMPARISON -->
+
+<section class="compare">
+  <div class="section-tag">// المقارنة</div>
+  <h2 class="section-title reveal">الفرق الحقيقي</h2>
+
+  <div class="compare-table reveal">
+    <div class="compare-row compare-header">
+      <div class="compare-cell"><span class="col-head" style="color: var(--muted);">الميزة</span></div>
+      <div class="compare-cell"><span class="col-head old-col">أدوات الإعلانات التقليدية</span></div>
+      <div class="compare-cell"><span class="col-head new-col">🧠 AI Marketing OS</span></div>
+    </div>
+    <div class="compare-row"><div class="compare-cell label">فكرة الحملة</div><div class="compare-cell old">يدوياً بالكامل</div><div class="compare-cell new">AI تولدها تلقائياً</div></div>
+    <div class="compare-row"><div class="compare-cell label">كتابة النصوص</div><div class="compare-cell old">تحتاج كاتب محترف</div><div class="compare-cell new">Copywriting فوري</div></div>
+    <div class="compare-row"><div class="compare-cell label">التصميم</div><div class="compare-cell old">تحتاج مصمم + ميزانية</div><div class="compare-cell new">صور وفيديو AI</div></div>
+    <div class="compare-row"><div class="compare-cell label">الإطلاق</div><div class="compare-cell old">إعداد يدوي لكل منصة</div><div class="compare-cell new">4 منصات بضغطة</div></div>
+    <div class="compare-row"><div class="compare-cell label">التحليل</div><div class="compare-cell old">بيانات معقدة</div><div class="compare-cell new">قرارات واضحة بالعربي</div></div>
+    <div class="compare-row"><div class="compare-cell label">الوقت اللازم</div><div class="compare-cell old">أيام إلى أسابيع</div><div class="compare-cell new">30 ثانية</div></div>
+    <div class="compare-row"><div class="compare-cell label">التكلفة</div><div class="compare-cell old">آلاف شهرياً</div><div class="compare-cell new">500 ريال / شهر</div></div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+
+<section class="revenue">
+  <div class="section-tag">// الفرصة</div>
+  <h2 class="section-title reveal">فرصة سوق ضخمة</h2>
+
+  <div class="revenue-calc reveal">
+    <div class="rev-item">
+      <div class="rev-num">2,000</div>
+      <div class="rev-label">عميل مشترك</div>
+    </div>
+    <div class="rev-op">×</div>
+    <div class="rev-item">
+      <div class="rev-num">500</div>
+      <div class="rev-label">ريال / شهر</div>
+    </div>
+    <div class="rev-op">=</div>
+    <div class="rev-result">
+      <div class="rev-num">1,000,000</div>
+      <div class="rev-label">ريال شهرياً</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 800px; margin: 0 auto;" class="reveal">
+    <div style="padding: 40px 32px; border: 1px solid var(--border); text-align: center;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 36px; color: var(--gold); font-weight: 700;">+1M</div>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing: 1px;">شركة صغيرة في السعودية</div>
+    </div>
+    <div style="padding: 40px 32px; border: 1px solid var(--border); text-align: center;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 36px; color: var(--gold); font-weight: 700;">95%</div>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing: 1px;">لا تملك تسويقاً احترافياً</div>
+    </div>
+    <div style="padding: 40px 32px; border: 1px solid var(--border); text-align: center;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 36px; color: var(--gold); font-weight: 700;">$100M</div>
+      <div style="font-size: 13px; color: var(--muted); margin-top: 8px; letter-spacing: 1px;">الإمكانية المستقبلية</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+  <h2 class="reveal">جاهز تبني<br><span>Marketing Brain</span>؟</h2>
+  <p class="reveal">الفرصة موجودة. السوق جاهز. الوقت الآن.</p>
+  <div class="reveal" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+    <a href="#" class="btn-primary" style="font-size: 18px; padding: 22px 56px;">ابدأ الآن</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-copy">© 2025 AI MARKETING OS</div>
+  <div class="footer-copy">نظام التسويق الذكي للشركات السعودية</div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Animated counters
+  function animateCounter(el, target, suffix = '') {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) { current = target; clearInterval(timer); }
+      el.textContent = Math.floor(current).toLocaleString() + suffix;
+    }, 25);
+  }
+</script>
+
+</body>
+</html>
